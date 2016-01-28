@@ -2,8 +2,8 @@
   * [Getting Started](#)
 
 ## Overview 
-  * [SDK Life-Cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview)
-  * [Delegate method](#)
+  * [SDK Life-Cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#sdk-life-cycle)
+  * [Callback method](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#delegate-method)
 
 ## Integrating the Hotmob SDK  
   * [Integrating Banner](#)
