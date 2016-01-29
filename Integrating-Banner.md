@@ -11,7 +11,11 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
 
 # Basic Integration
 
-1.) Create the HotmobManagerListener for the callback method.
+1.) Following the implementation guideline to modify the application
+
+Please find the information from [here](#)
+
+2.) Create the HotmobManagerListener for the callback method.
 ```java
 HotmobManagerListener listener = new HotmobManagerListener() {
      @Override
@@ -21,7 +25,7 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 };
 ```
 
-2.) Request the HotmobBanner 
+3.) Request the HotmobBanner 
 
 ```java
 View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobManager.getScreenWidth(getActivity()), identifier, adCode);
@@ -29,7 +33,7 @@ View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobM
 You can set any String value into identifier.
 For adCode, please contact Hotmob to obtain suitable ad code.
 
-3.) Callback method didLoadBanner: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
+4.) Callback method didLoadBanner: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
 ```java
 @Override
 public void didLoadBanner(View bannerView) {
@@ -37,10 +41,41 @@ public void didLoadBanner(View bannerView) {
 }
 ```
 
-4.) `openNoAdCallback:` - This function will be called when there is no banner ad returns.
+5.) `openNoAdCallback:` - This function will be called when there is no banner ad returns.
 ```java
 @Override
 public void openNoAdCallback(View bannerView) {
      // Add your implementation here.
 }
 ```
+
+# Ads Reloading
+Hotmob SDK handles banner reload for the following situation:
+* Resuming the application
+* After Closing Hotmob Popup
+* After Closing Hotmob In-app Browser
+
+For refreshing the banner outside the above situation, you should add the following lines at the place you wish to reload banner.
+```java
+ public static void refreshBanner(View bannerView);
+```
+
+Once the function is called, the banner will reload immediately.
+
+Hotmob suggests reload the banner in the following situation:
+* Refresh the page
+* Changing between tabs
+* Changing categories by pressing button.
+
+# Best Practice
+Every app developers should ensure that the Hotmob Banner must match the following requirements:
+
+1. A correct ad code should be used in every Hotmob Banner / Popup.
+2. Banner should be reloaded for the following situations:
+  * Changing Tabs
+  * Changing page
+  * Refresh the page in any ways
+  * When Hotmob in-app browser was closed
+  * When the app was resumed from background or sleep mode.
+3. Avoiding calling the same banner or popup ad code repeatly in a very short time range.
+4. When changing page or tabs, the old banner must be removed / destroyed completely after page transition animation is finished.
