@@ -11,11 +11,7 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
 
 # Basic Integration
 
-1.) Following the implementation guideline to modify the application
-
-Please find the information from [here](#)
-
-2.) Create the HotmobManagerListener for the callback method.
+1.) Create the HotmobManagerListener for the callback method.
 ```java
 HotmobManagerListener listener = new HotmobManagerListener() {
      @Override
@@ -25,7 +21,7 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 };
 ```
 
-3.) Request the HotmobBanner 
+2.) Request the HotmobBanner 
 
 ```java
 View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobManager.getScreenWidth(getActivity()), identifier, adCode);
@@ -33,7 +29,7 @@ View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobM
 You can set any String value into identifier.
 For adCode, please contact Hotmob to obtain suitable ad code.
 
-4.) Callback method didLoadBanner: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
+3.) Callback method didLoadBanner: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
 ```java
 @Override
 public void didLoadBanner(View bannerView) {
@@ -41,7 +37,7 @@ public void didLoadBanner(View bannerView) {
 }
 ```
 
-5.) `openNoAdCallback:` - This function will be called when there is no banner ad returns.
+4.) `openNoAdCallback:` - This function will be called when there is no banner ad returns.
 ```java
 @Override
 public void openNoAdCallback(View bannerView) {
