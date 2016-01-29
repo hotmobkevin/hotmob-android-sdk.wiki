@@ -1,5 +1,5 @@
 ## Getting Started  
-  * [Getting Started](#)
+  * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
 
 ## Overview 
   * [SDK Life-Cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#sdk-life-cycle)
