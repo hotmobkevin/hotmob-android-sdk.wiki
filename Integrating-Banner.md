@@ -45,6 +45,17 @@ public void openNoAdCallback(View bannerView) {
 }
 ```
 
+5.) when your project is fragment base application. please follow the instruction to integrate banner.
+```java
+//In onActivityCreated(), add the following line before you call HotmobManager.getBanner() :
+HotmobManager.setCurrentFragment(this);
+//In onActivityCreated(), add the following line after you call HotmobManager.getBanner() :
+HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
+
+//In onResume(), add the following line after the super.onResume();
+HotmobManager.setCurrentFragment(this);
+HotmobHandler.getInstance(this.getActivity()).onResume();
+```
 # Ads Reloading
 Hotmob SDK handles banner reload for the following situation:
 * Resuming the application
