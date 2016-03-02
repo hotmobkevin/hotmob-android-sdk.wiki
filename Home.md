@@ -1,6 +1,7 @@
 ## Getting Started  
   * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
   * [Implementation guide for Eclipse](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Implementation-guide-for-Eclipse)
+
 ## Overview 
   * [SDK Life-Cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#sdk-life-cycle)
   * [Callback method](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#delegate-method)
