@@ -1,0 +1,80 @@
+### Introduction
+
+This guides shows you how to install Hotmob Android SDK into your project.
+
+### Prerequisites
+
+* Running Eclipse IDE (Eclipse Luna is recommended)
+* Developing for Android level 15 or higher
+
+### Installation
+
+#### Install Hotmob SDK
+
+1.) Download and extract Hotmob Android SDK
+
+2.) Import the SDK project in “project” folder into Eclipse
+
+* Go to “File”, “New”, “Other”. Choose “Android”, “Android Project from Existing Code”.
+
+![Import the Library](http://support.hot-mob.com/docs/wp-content/uploads/2014/11/Screen-Shot-2014-11-18-at-1.03.35-pm.png)
+
+* Select “project”, “Hotmob_Android_SDK_3″ as the root directory
+
+![Select the porject](http://support.hot-mob.com/docs/wp-content/uploads/2014/11/Screen-Shot-2014-11-18-at-1.10.20-pm.png)
+
+* Tick on the project, and then press “Finish”. You will see the project was imported into Eclipse.
+
+3.) Put the “hotmob” folder inside “assets” folder into “assets” folder of your project
+
+4.) Add the imported SDK project into your application project as a Library
+
+* Move the mouse on your project. Right click and choose “Properties”
+
+![Update the project properties](http://support.hot-mob.com/docs/wp-content/uploads/2014/11/Screen-Shot-2014-11-18-at-1.17.53-pm.png)
+
+* In Properties window, choose “Android”. 
+
+* Move to the bottom of the Properties window and press “Add”. In the “Project Selection” window,  choose the Hotmob SDK Library project and press “OK”.
+
+![Add Hotmob SDK project into the project as library](http://support.hot-mob.com/docs/wp-content/uploads/2014/11/Screen-Shot-2014-11-18-at-1.17.53-pm.png)
+
+* You will see the Hotmob SDK library project is added into Library. Press “Apply” or “OK” to save the setting.
+
+![Final project properties](http://support.hot-mob.com/docs/wp-content/uploads/2014/11/Screen-Shot-2014-11-18-at-1.19.59-pm.png)
+
+#### Modify Manifest XML
+
+Open AndroidManifest.xml from your project. Add the following lines inside the <manifest> tag of the manifest:
+
+``` xml
+<uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+<uses-permission android:name="android.permission.GET_TASKS" />
+```
+
+And add the following lines inside the <application> tag of the manifest:
+
+```xml
+<activity
+     android:name="com.hotmob.sdk.core.activity.HotmobPopupActivity"
+     android:configChanges="keyboardHidden|orientation|screenSize"
+     android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+<activity
+     android:name="com.hotmob.sdk.inapp.activity.HotmobBrowserActivity"
+     android:configChanges="keyboardHidden|orientation|screenSize"
+     android:launchMode="singleTop"
+     android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+<activity
+     android:name="com.hotmob.sdk.video.activity.HotmobVideoAdsActivity"
+     android:configChanges="keyboardHidden|orientation|screenSize"
+     android:screenOrientation="sensor"
+     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+     android:name="com.hotmob.sdk.video.activity.HotmobVideoPlayerActivity"
+     android:configChanges="keyboardHidden|orientation|screenSize"
+     android:launchMode="singleTop"
+     android:screenOrientation="sensor"
+     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+```
