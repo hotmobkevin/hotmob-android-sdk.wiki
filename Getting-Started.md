@@ -13,20 +13,14 @@ Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sd
 # Integrate the Hotmob Android SDK
 
 1.) Import the SDK into porject
-### Android Studio 
-### Eclipse
+
 2.) Modify Manifest XML
 Open AndroidManifest.xml from your project. Add the following lines inside the <manifest> tag of the manifest:
 ```xml
-<uses-permission android:name="android.permission.BLUETOOTH" />
-<uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-<uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 <uses-permission android:name="android.permission.GET_TASKS" />
-<uses-permission android:name="android.permission.READ_PHONE_STATE" />
 ```
 And add the following lines inside the <application> tag of the manifest:
 ```xml
@@ -63,103 +57,47 @@ And add the following lines inside the <application> tag of the manifest:
     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" >
 </activity>
 ```
-3.) Extents the BaseActivity on All Activity in the Project.
+3.) Override the BaseActivity and extent the BaseActivity on All Activity in the Project.
 
 ```java
-public class MainActivity extends BaseActivity{
+public class BaseActivity extends Activity{
+    @Override
+    protected void onStart() {
+        super.onStart();
 
-}
-```
-When affiliate using third-party library as BaseActivity please following the guideline to modify the Library.
-
-Add static varable
-```java
-public static boolean isAppWentToBg = false;
-public static boolean isWindowFocused = false;
-public static boolean isBackPressed = false;
-static PowerManager powerManager;
-public boolean isCreatedBanner = false;
-Handler handler;
-```
-Add Private function
-```java
-private void applicationWillEnterForeground() {
-    if (isAppWentToBg) {
-        isAppWentToBg = false;
-        Intent intent = new Intent("kHotmobResumeAppNotification");
-        LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
+        HotmobHandler.getInstance(this).onStart();
     }
-}
+    @Override
+    protected void onStop() {
+        super.onStop();
 
-private void applicationDidEnterBackground() {
-    if (!isWindowFocused) {
-        isAppWentToBg = true;
-        Intent intent = new Intent("kHotmobResignActiveNotification");
-        LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
+        HotmobHandler.getInstance(this).onStop();
     }
-}
 
-private void activityDidChange(){
-    Intent intent = new Intent("kHotmobActivityFocusDidChange");
-    LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
-}
-
-private void reloadBanner(){
-    Intent intent = new Intent("kHotmobReloadBanner");
-    LocalBroadcastManager.getInstance(this).sendBroadcast(intent);
-}
-```
-
-xxx
-```java
-@Override
-protected void onStart() {
-    super.onStart();
-    powerManager = (PowerManager) getSystemService(POWER_SERVICE);
-    applicationWillEnterForeground();
-}
-
-@Override
-protected void onStop() {
-    super.onStop();
-    applicationDidEnterBackground();
-}
-
-@Override
-public void onBackPressed() {
-    super.onBackPressed();
-    if (this instanceof HotmobDemoMainActivity) {
-        return;
-    } else {
-        isBackPressed = true;
-    }
-}
-
-@Override
-protected void onResume() {
-    super.onResume();
-    handler = new Handler();
-    handler.postDelayed(new Runnable() {
-        @Override
-        public void run() {
-            activityDidChange();
+    @Override
+    public void onBackPressed() {
+        if (!HotmobHandler.getInstance(this).hotmobBackButtonPressed()){
+            super.onBackPressed();
+        }else {
+            HotmobHandler.getInstance(this).onBackPressed();
         }
-    }, 400);
-    if (this.isCreatedBanner){
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                reloadBanner();
-            }
-        }, 400);
     }
-}
 
-@Override
-protected void onPause() {
-    super.onPause();
-    if (!this.isCreatedBanner){
-        this.isCreatedBanner = true;
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        HotmobHandler.getInstance(this).onResume();
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+
+        HotmobHandler.getInstance(this).onPause();
     }
 }
 ```
+
+
+When affiliate using third-party library as BaseActivity please following the guideline to modify the Library.
