@@ -1,5 +1,5 @@
-**[Home](https://github.com/hotmobmobile/hotmob-ios-sdk/wiki)**<br/>
-**[Getting Started](https://github.com/hotmobmobile/hotmob-ios-sdk/wiki/Getting-Started)**<br/>
+**[Home](https://github.com/hotmobmobile/hotmob-android-sdk/wiki)**<br/>
+**[Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)**<br/>
 
 ###### Overview
 * [SDK Life-cycle](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Overview#sdk-life-cycle)
