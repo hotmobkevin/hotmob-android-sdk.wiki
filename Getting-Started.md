@@ -40,11 +40,6 @@ And add the following lines inside the <application> tag of the manifest:
     android:theme="@android:style/Theme.Translucent.NoTitleBar" >
 </activity>
 <activity
-    android:name="com.hotmob.android.activity.HotmobSurveyActivity"
-    android:configChanges="orientation|keyboardHidden"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-</activity>
-<activity
     android:name="com.hotmob.android.activity.HotmobVideoActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:screenOrientation="sensor"
