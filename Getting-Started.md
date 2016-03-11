@@ -30,27 +30,25 @@ And add the following lines inside the <application> tag of the manifest:
     android:value="@integer/google_play_services_version" />
 
 <activity
-    android:name="com.hotmob.android.activity.HotmobPopupActivity"
+    android:name="com.hotmob.sdk.core.activity.HotmobPopupActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-</activity>
+    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 <activity
-    android:name="com.hotmob.android.activity.HotmobBrowserActivity"
+    android:name="com.hotmob.sdk.inapp.activity.HotmobBrowserActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-</activity>
+    android:launchMode="singleTop"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar" />
 <activity
-    android:name="com.hotmob.android.activity.HotmobVideoActivity"
+    android:name="com.hotmob.sdk.video.activity.HotmobVideoAdsActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
     android:screenOrientation="sensor"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" >
-</activity>
-<activity 
-    android:name="com.hotmob.android.video.HotmobVideoPlayer"
+    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+<activity
+    android:name="com.hotmob.sdk.video.activity.HotmobVideoPlayerActivity"
     android:configChanges="keyboardHidden|orientation|screenSize"
+    android:launchMode="singleTop"
     android:screenOrientation="sensor"
-    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" >
-</activity>
+    android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 ```
 3.) Override the BaseActivity and extent the BaseActivity on All Activity in the Project.
 
