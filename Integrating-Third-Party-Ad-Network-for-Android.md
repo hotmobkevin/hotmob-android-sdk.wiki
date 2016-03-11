@@ -68,6 +68,33 @@ After the order was changed to delivering state, you can see the result of media
 8. Once the creative was created and and activated, the order will become in ready state. You need to wait for around 24 hours until the order was changed to delivering state.  
 After the order was changed to delivering state, you can see the result of mediation.
 
+# Handling on fixed size banner
+If there is at least one banner requires fixed width, you must add the following line before calling Google Ads:
+```java
+HotmobCustomEventBanner.bannerWidth = width;
+```
+where `width` represents the banner width in float value.
+
+If the banner need to display with screen width, you should set the width value to 0:
+```java
+HotmobCustomEventBanner.bannerWidth = 0;
+```
+
+Code Fragment:  
+```java
+    // Set fixed width banner
+    DisplayMetrics displayMetrics = this.getActivity().getResources().getDisplayMetrics();
+    HotmobCustomEventBanner.bannerWidth = 320.0f * displayMetrics.density;
+
+    AdListener mAdListener = new AdListener() {
+        ...
+    };
+    mAdView.setAdListener(mAdListener);
+
+    PublisherAdRequest adRequest = new PublisherAdRequest.Builder().build();
+    mAdView.loadAd(adRequest);
+```
+
 # Best Practice
 Every app developers should ensure that the Hotmob Banner and Popup must match the following requirements:
 
