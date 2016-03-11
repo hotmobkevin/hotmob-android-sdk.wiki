@@ -49,6 +49,7 @@ public void openNoAdCallback(View bannerView) {
 ```java
 //In onActivityCreated(), add the following line before you call HotmobManager.getBanner() :
 HotmobManager.setCurrentFragment(this);
+
 //In onActivityCreated(), add the following line after you call HotmobManager.getBanner() :
 HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
 
