@@ -14,7 +14,7 @@ For Banner integration, please refer to "[Integrating Banner](https://github.com
 # Handling Native Video Ads auto-pause while scroll-off screen
 If want to have the auto play or pause function when scroll-on or scroll-off screen can reference the following coding.
 
-If the superview of the banner your added can use OnScrollListener and the banner need to have the auto play or pause function.
+If the superview of the banner can use OnScrollListener, the banner need to have the auto play or pause function.
 ```java
 listView.setOnScrollListener(new AbsListView.OnScrollListener() {
     @Override
@@ -27,6 +27,13 @@ listView.setOnScrollListener(new AbsListView.OnScrollListener() {
         updateBannerPosition();
     }
 });
+```
+
+Also create a new method to notify HotmobManager for updating banner position:
+```java
+    private void updateBannerPosition(){
+        HotmobManager.updateBannerPosition(this.getActivity());
+    }
 ```
 
 # Avoid audio source overlapping
