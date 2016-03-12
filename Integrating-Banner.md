@@ -75,8 +75,29 @@ HotmobHandler.getInstance(this.getActivity()).onResume();
 ```
 
 # Banner in ListView
-HotmobBanner can be implemented in ListView situation. Please refer to our sample project for the implementation.
+To create the Hotmob Banner in ListView, please refer to the steps in "[Basic Integration](#basic-integration)", and add the following additional steps:
 
+1.) Set OnScrollListener for the ListView, override `onScroll()` method.
+```java
+listView.setOnScrollListener(new AbsListView.OnScrollListener() {
+    @Override
+    public void onScrollStateChanged(AbsListView view, int scrollState) {
+
+    }
+
+    @Override
+    public void onScroll(AbsListView view, int firstVisibleItem, int visibleItemCount, int totalItemCount) {
+        updateBannerPosition();
+    }
+});
+```
+
+2.) Also create a new method to notify HotmobManager for updating banner position:
+```java
+private void updateBannerPosition(){
+    HotmobManager.updateBannerPosition(this.getActivity());
+}
+```
 # Ads Reloading
 Hotmob SDK handles banner reload for the following situation:
 * Resuming the application
