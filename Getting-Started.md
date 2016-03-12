@@ -93,4 +93,4 @@ public class BaseActivity extends Activity{
 ```
 
 
-When affiliate using third-party library as BaseActivity please following the guideline to modify the Library.
+When affiliate using third-party library as BaseActivity please following the above guideline to modify the Library.
