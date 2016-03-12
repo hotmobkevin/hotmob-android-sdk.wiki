@@ -37,7 +37,7 @@ public static void getPopup(Activity rootActivity, HotmobManagerListener listene
 ```
 Get the HotmobPopup object.
 
-Delegate method
+Callback method
 ===
 
 ```java
