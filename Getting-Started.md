@@ -50,7 +50,7 @@ And add the following lines inside the <application> tag of the manifest:
     android:screenOrientation="sensor"
     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 ```
-3.) Override the BaseActivity and extent the BaseActivity on All Activity in the Project.
+3.) Override the BaseActivity and extent the BaseActivity on All Activity in the Project. When affiliate using third-party library as BaseActivity also need to follow this guideline to modify the Library.
 
 ```java
 public class BaseActivity extends Activity{
