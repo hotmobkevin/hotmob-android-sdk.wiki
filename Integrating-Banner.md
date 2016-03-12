@@ -65,6 +65,10 @@ HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
 HotmobManager.setCurrentFragment(this);
 HotmobHandler.getInstance(this.getActivity()).onResume();
 ```
+
+# Banner in ListView
+HotmobBanner can be implemented in ListView situation. Please refer to our sample project for the implementation.
+
 # Ads Reloading
 Hotmob SDK handles banner reload for the following situation:
 * Resuming the application
