@@ -29,7 +29,7 @@ View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobM
 You can set any String value into identifier.
 For adCode, please contact Hotmob to obtain suitable ad code.
 
-3.) Callback method didLoadBanner: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
+3.) Integrate callback method `didLoadBanner()`: will execute when the HotmobBanner ready. Add the banner into the current view as a subview.
 ```java
 @Override
 public void didLoadBanner(View bannerView) {
@@ -37,15 +37,23 @@ public void didLoadBanner(View bannerView) {
 }
 ```
 
-4.) `openNoAdCallback:` - This function will be called when there is no banner ad returns.
+4.) Integrate callback method `didHideBanner()`: will execute when the HotmobBanner was closed. You should modify your app layout to no HotmobBaner situation.
 ```java
 @Override
-public void openNoAdCallback(View bannerView) {
-     // Add your implementation here.
+public void didHideBanner(View bannerView) {
+    // Add your implementation here.
 }
 ```
 
-5.) when your project is fragment base application. please follow the instruction to integrate banner.
+5.) `openNoAdCallback()` - This function will be called when there is no banner ad returns.
+```java
+@Override
+public void openNoAdCallback(View bannerView) {
+    // Add your implementation here.
+}
+```
+
+6.) when your project is fragment base application. please follow the instruction to integrate banner.
 ```java
 //In onActivityCreated(), add the following line before you call HotmobManager.getBanner() :
 HotmobManager.setCurrentFragment(this);
