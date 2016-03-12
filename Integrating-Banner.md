@@ -53,7 +53,15 @@ public void openNoAdCallback(View bannerView) {
 }
 ```
 
-6.) when your project is fragment base application. please follow the instruction to integrate banner.
+6.) Integrate callback method `onResizeBanner()`: This method will be called when the size of HotmobBanner was changed. You should modify your app layout to fulfil the new banner size.
+```java
+@Override
+public void onResizeBanner(View bannerView) {
+    // Add your implementation here.
+}
+```
+
+7.) when your project is fragment base application. please follow the instruction to integrate banner.
 ```java
 //In onActivityCreated(), add the following line before you call HotmobManager.getBanner() :
 HotmobManager.setCurrentFragment(this);
