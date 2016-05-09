@@ -3,6 +3,7 @@ This document describes the detail process of integrating the Hotmob Banner and 
 
 # Prerequisites
 * Integrated Hotmob Android SDK into your application project.
+* Please enable hardware acceleration for the whole application
 * Please contact Hotmob to obtain corresponding Ad Code for your integration.
 
 # Sample code
@@ -10,6 +11,22 @@ You can get the sample code from [here](https://github.com/hotmobmobile/hotmob-a
 
 # Basic Integration
 For Banner integration, please refer to "[Integrating Banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Banner)".
+
+# Handling of disable hardware acceleration for a specified view
+For Native Video Ads in Android, TextureView is used for showing Video content. According to [Android developer site](http://developer.android.com/reference/android/view/TextureView.html), hardware acceleration is required for TextureView. 
+
+If there is any need to disable hardware acceleration, according to [Android developer site](http://developer.android.com/guide/topics/graphics/hardware-accel.html), you can control the hardware acceleration at the following levels: 
+* Application
+* Activity
+* Window
+* View
+
+We recommended to disable hardware acceleration in View level only so that Native Video Ads can still be shown properly.
+
+For View Level, you can disable hardware acceleration for an individual view at runtime with the following code:
+```java
+myView.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
+```
 
 # Handling Native Video Ads auto-pause while scroll-off screen
 If want to have the auto play or pause function when scroll-on or scroll-off screen can reference the following coding.
