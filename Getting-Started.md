@@ -92,5 +92,21 @@ public class BaseActivity extends Activity{
 }
 ```
 
-
 When affiliate using third-party library as BaseActivity please following the above guideline to modify the Library.
+
+4.) If the application contains Fragment, override the BaseFragment and extent BaseFragment on All Activity in the project.
+
+```java
+public class BaseFragment extends Fragment{
+    @Override
+    public void onActivityCreated(Bundle savedInstanceState) {
+        super.onActivityCreated(savedInstanceState);
+
+        HotmobManager.setCurrentFragment(this);
+
+        HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
+    }
+}
+```
+
+When affiliate using third-party library as BaseFragment please following the above guideline to modify the Library.
