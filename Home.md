@@ -13,3 +13,6 @@
 
 ## Integrating with Third Party Networks  
   * [Integrating Banner and Popup Third Party Ad Networks](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Third-Party-Ad-Network-for-Android)
+
+## FAQ
+  * [FAQ](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/FAQ)
