@@ -7,12 +7,12 @@ Here are the basic integration steps:
 3. Create and enable banner and/or popup ads.  
 
 # Download the Hotmob iOS SDK
-The current version of the SDK is v4.1.1.
+The current version of the SDK is v4.1.2.
 Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sdk/archive/master.zip).
 
-# Integrate the Hotmob Android SDK
+# Integrate Hotmob Android SDK in Activity-based Application
 
-1.) Import the SDK into porject
+1.) Import the SDK into project
 
 2.) Modify Manifest XML
 Open AndroidManifest.xml from your project. Add the following lines inside the <manifest> tag of the manifest:
@@ -94,7 +94,11 @@ public class BaseActivity extends Activity{
 
 When affiliate using third-party library as BaseActivity please following the above guideline to modify the Library.
 
-4.) If the application contains Fragment, override the BaseFragment and extent BaseFragment on All Activity in the project.
+# Integrate Hotmob Android SDK in Fragment-based Application
+
+If your application is in Fragment-based, you should refer to [Integrate the Hotmob Android SDK in Activity-based Application](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started#integrate-hotmob-android-sdk-in-activity-based-application) first. And then integrate the following additional steps:
+
+1.) Override the BaseFragment and extent BaseFragment on All Activity in the project.
 
 ```java
 public class BaseFragment extends Fragment{
