@@ -19,18 +19,24 @@ Migration Procedure
 
 #### Banner
 
-Since this release HotmobSDK 4.0 is change to mechanism of create, reload, destroy is changed and now handle this few logic by HotmobManager. We are recommend to remove the coding of create and destroy banner and follow the [Integrating banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Banner) to create banner. The other call delegate function is mostly same of the HotmobSDK 3.0.
+Since this release HotmobSDK 4.0 changes the mechanism of create, reload, destroy is changed and now handle this few logic by HotmobManager. We recommend to follow these steps for the complete migration:
+
+1.) Remove the old coding of create and destroy banner.  
+2.) Update the code in Android Manifest (Please refer to [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started))  
+3.) Follow the [Integrating banner](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Integrating-Banner) to create banner.  
+
+Other calling methods such as delegate functions are mostly the same as the HotmobSDK 3.0.
 
 In case of Native video banner need some additional coding to handle auto play/pause function. Please find [Integrating Native Video Ads](https://github.com/hotmobmobile/hotmob-ios-sdk/wiki/Integrating-Native-Video-Ads) .
 
 #### Popup
 
-For the popup banner case, we are also handle the reload and view transition logic in `HotmobManager`. You can find the [Integrating Popup](https://github.com/hotmobmobile/hotmob-ios-sdk/wiki/Integrating-Popup) to get new implementation method on HotmobSDK 4.0.
+For the Popup , we also handle the reload and view transition logic in `HotmobManager`.You can find the [Integrating Popup](https://github.com/hotmobmobile/hotmob-ios-sdk/wiki/Integrating-Popup) to get new implementation method on HotmobSDK 4.0.
 
 Other Function
 ---
 
-At HotmobSDK 4.0, we are start to serve a new advertising format `NativeVideoAds`. Since that some Application is already to have their Audio streaming function. In HotmobSDK 3.0, we are not provide the solution to fix the duplicate sound problem. At the new HotmobSDK 4.0 release we are provide the new delegate method to let application to know we are need to start using the audio function. 
+Starting from HotmobSDK 4.0, we start to serve a new advertising format `NativeVideoAds`. Since that some Application is already to have their Audio streaming function. In HotmobSDK 3.0, we are not provide the solution to fix the duplicate sound problem. At the new HotmobSDK 4.0 release we are provide the new delegate method to let application to know we are need to start using the audio function. 
 
 ```java
 public void hotmobBannerIsReadyChangeSoundSettings(boolean isSoundEnable) {}
