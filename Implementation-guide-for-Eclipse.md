@@ -21,7 +21,7 @@ This guides shows you how to install Hotmob Android SDK into your project.
 
 * Select “project”, “Hotmob_Android_SDK_3″ as the root directory
 
-![Select the porject](http://download.hot-mob.com/hotmob_android_sdk_integration_2.png)
+![Select the porject](http://download.hot-mob.com/hotmob_android_sdk_integration_2.png?ss)
 
 * Tick on the project, and then press “Finish”. You will see the project was imported into Eclipse.
 
@@ -41,7 +41,7 @@ This guides shows you how to install Hotmob Android SDK into your project.
 
 * You will see the Hotmob SDK library project is added into Library. Press “Apply” or “OK” to save the setting.
 
-![Final project properties](http://download.hot-mob.com/hotmob_android_sdk_integration_5.png)
+![Final project properties](http://download.hot-mob.com/hotmob_android_sdk_integration_5.png?ss)
 
 #### Modify Manifest XML
 
