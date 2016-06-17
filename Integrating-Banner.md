@@ -21,11 +21,18 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 };
 ```
 
-2.) Request the HotmobBanner 
+2.) Request the HotmobBanner  
 
+For Activity-based application:  
 ```java
 View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, HotmobManager.getScreenWidth(getActivity()), identifier, adCode);
 ```
+
+For Fragment-based application:  
+```java
+View bottomBannerView = HotmobManager.getBanner(fragment, listener, HotmobManager.getScreenWidth(fragment.getActivity()), identifier, adCode);
+```
+
 You can set any String value into identifier.
 For adCode, please contact Hotmob to obtain suitable ad code.
 
