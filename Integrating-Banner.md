@@ -33,8 +33,9 @@ For Fragment-based application:
 View bottomBannerView = HotmobManager.getBanner(fragment, listener, HotmobManager.getScreenWidth(fragment.getActivity()), identifier, adCode);
 ```
 
-You can set any String value into identifier.
-For adCode, please contact Hotmob to obtain suitable ad code.
+**Note:**  
+i. For identifier, you can set any String value into identifier. It is recommended to use use a different identifier value for each banner.  
+ii. For adCode, please contact Hotmob to obtain suitable ad code.
 
 3.) Integrate callback method `didLoadBanner()`: This function will be called when the HotmobBanner is ready. Add the banner into the current view as a subview.
 ```java
