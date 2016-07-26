@@ -108,9 +108,13 @@ public class BaseFragment extends Fragment{
 
         HotmobManager.setCurrentFragment(this);
 
+        HotmobManager.getBanner(this, listener, HotmobManager.getScreenWidth(this.getActivity()), identifier, adCode);
+
         HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();
     }
 }
 ```
+
+Please note that ```HotmobManager.setCurrentFragment(this)``` must be called before ```HotmobManager.getBanner()```, and ```HotmobHandler.getInstanct(this.getActivity()).onFragmentViewCreated()``` must be called after ```HotmobManager.getBanner()```.
 
 When affiliate using third-party library as BaseFragment please following the above guideline to modify the Library.
