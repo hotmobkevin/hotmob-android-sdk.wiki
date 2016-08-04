@@ -7,7 +7,7 @@ Here are the basic integration steps:
 3. Create and enable banner and/or popup ads.  
 
 # Download the Hotmob iOS SDK
-The current version of the SDK is v4.1.2.
+The current version of the SDK is v4.1.4.
 Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sdk/archive/master.zip).
 
 # Integrate Hotmob Android SDK in Activity-based Application
@@ -20,11 +20,9 @@ Open AndroidManifest.xml from your project. Add the following lines inside the <
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.GET_TASKS" />
 ```
-And add the following lines inside the <application> tag of the manifest:
+And add the following lines inside the ```<application>``` tag of the manifest:
 ```xml
-
 <meta-data
     android:name="com.google.android.gms.version"
     android:value="@integer/google_play_services_version" />
@@ -98,7 +96,11 @@ When affiliate using third-party library as BaseActivity please following the ab
 
 If your application is in Fragment-based, you should refer to [Integrate the Hotmob Android SDK in Activity-based Application](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started#integrate-hotmob-android-sdk-in-activity-based-application) first. And then integrate the following additional steps:
 
-1.) Override the BaseFragment and extent BaseFragment on All Activity in the project.
+1.) Add ```HotmobManager.setCurrentFragment(this);``` before the place ```HotmobBanner.getBanner()``` called.  
+If the Fragment does not contain ```HotmobBanner.getBanner()```, add ```HotmobManager.setCurrentFragment(this);``` into ```onCreateView()``` of the Fragment.
+
+2.) Add ```HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();``` after the place ```HotmobBanner.getBanner()``` called.
+If the Fragment does not contain ```HotmobBanner.getBanner()```, add ```HotmobHandler.getInstance(this.getActivity()).onFragmentViewCreated();``` into ```onActivityCreated``` of the Fragment.
 
 ```java
 public class BaseFragment extends Fragment{
@@ -114,7 +116,5 @@ public class BaseFragment extends Fragment{
     }
 }
 ```
-
-Please note that ```HotmobManager.setCurrentFragment(this)``` must be called before ```HotmobManager.getBanner()```, and ```HotmobHandler.getInstanct(this.getActivity()).onFragmentViewCreated()``` must be called after ```HotmobManager.getBanner()```.
 
 When affiliate using third-party library as BaseFragment please following the above guideline to modify the Library.
