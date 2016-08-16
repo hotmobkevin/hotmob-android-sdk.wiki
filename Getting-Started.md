@@ -6,7 +6,7 @@ Here are the basic integration steps:
 2. Add the SDK into your project.  
 3. Create and enable banner and/or popup ads.  
 
-# Download the Hotmob iOS SDK
+# Download the Hotmob Android SDK
 The current version of the SDK is v4.1.4.
 Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sdk/archive/master.zip).
 
@@ -48,7 +48,7 @@ And add the following lines inside the ```<application>``` tag of the manifest:
     android:screenOrientation="sensor"
     android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 ```
-3.) Override the BaseActivity and extent the BaseActivity on All Activity in the Project. When affiliate using third-party library as BaseActivity also need to follow this guideline to modify the Library.
+3.) Override the BaseActivity and extent the BaseActivity on **All Activity in the Project**. Please note that when affiliate using third-party library as BaseActivity also need to follow this guideline to modify the Library.
 
 ```java
 public class BaseActivity extends Activity{
@@ -90,8 +90,6 @@ public class BaseActivity extends Activity{
 }
 ```
 
-When affiliate using third-party library as BaseActivity please following the above guideline to modify the Library.
-
 # Integrate Hotmob Android SDK in Fragment-based Application
 
 If your application is in Fragment-based, you should refer to [Integrate the Hotmob Android SDK in Activity-based Application](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started#integrate-hotmob-android-sdk-in-activity-based-application) first. And then integrate the following additional steps:
@@ -105,10 +103,15 @@ If the Fragment does not contain ```HotmobBanner.getBanner()```, add ```HotmobHa
 ```java
 public class BaseFragment extends Fragment{
     @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        HotmobManager.setCurrentFragment(this);
+        
+        return super.onCreateView(inflater, container, savedInstanceState);
+    }
+
+    @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-
-        HotmobManager.setCurrentFragment(this);
 
         HotmobManager.getBanner(this, listener, HotmobManager.getScreenWidth(this.getActivity()), identifier, adCode);
 
