@@ -1,5 +1,5 @@
 ## Getting Started  
-  * [Getting Started](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Getting-Started)
+  * [Getting Started](../Getting-Started)
   * [Implementation guide for Eclipse](https://github.com/hotmobmobile/hotmob-android-sdk/wiki/Implementation-guide-for-Eclipse)
 
 ## Overview 
