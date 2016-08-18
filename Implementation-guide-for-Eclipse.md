@@ -19,7 +19,7 @@ This guides shows you how to install Hotmob Android SDK into your project.
 
 ![Import the Library](http://download.hot-mob.com/hotmob_android_sdk_integration_1.png)
 
-* Select “project”, “Hotmob_Android_SDK_3″ as the root directory
+* Select “project”, “Hotmob_Android_SDK_4″ as the root directory
 
 ![Select the porject](http://download.hot-mob.com/hotmob_android_sdk_integration_2.png?ss)
 
@@ -41,7 +41,7 @@ This guides shows you how to install Hotmob Android SDK into your project.
 
 * You will see the Hotmob SDK library project is added into Library. Press “Apply” or “OK” to save the setting.
 
-![Final project properties](http://download.hot-mob.com/hotmob_android_sdk_integration_5.png?ss)
+![Final project properties](http://download.hot-mob.com/hotmob_android_sdk_integration_5.png)
 
 #### Modify Manifest XML
 
@@ -51,7 +51,6 @@ Open AndroidManifest.xml from your project. Add the following lines inside the <
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.GET_TASKS" />
 ```
 
 And add the following lines inside the <application> tag of the manifest:
