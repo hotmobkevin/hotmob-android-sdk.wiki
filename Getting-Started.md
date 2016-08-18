@@ -6,6 +6,8 @@ Here are the basic integration steps:
 2. Add the SDK into your project.  
 3. Create and enable banner and/or popup ads.  
 
+If you implement Hotmob Android SDK into an Eclipse project. Please refer to [Implementation guide for Eclipse](Implementation-guide-for-Eclipse/).
+
 # Download the Hotmob Android SDK
 The current version of the SDK is v4.1.4.
 Download the latest SDK [here](https://github.com/hotmobmobile/hotmob-android-sdk/archive/master.zip).
