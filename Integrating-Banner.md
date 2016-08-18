@@ -25,7 +25,7 @@ HotmobManagerListener listener = new HotmobManagerListener() {
 2.) Request the HotmobBanner  
 For adding a banner into an Activity:  
 ```java
-View bottomBannerView = HotmobManager.getBanner(getActivity(), listener, width, identifier, adCode);
+View bottomBannerView = HotmobManager.getBanner(activity, listener, width, identifier, adCode);
 ```
 
 For adding a banner into a Fragment:  
@@ -35,8 +35,8 @@ View bottomBannerView = HotmobManager.getBanner(fragment, listener, width, ident
 
 **Note:**  
 i. For ```identifier```, you can set any String value into identifier. It is recommended to use use a different identifier value for each banner.  
-ii. For ```adCode```, please contact Hotmob to obtain suitable ad code.
-iii. For ```width```, it is recommended to use ```HotmobManager.getScreenWidth(getActivity())``` or ```HotmobManager.getScreenWidth(fragment.getActivity())``` if the banner width is equal to screen width. Otherwise, you should input a value in pixel.
+ii. For ```adCode```, please contact Hotmob to obtain suitable ad code.  
+iii. For ```width```, it is recommended to use ```HotmobManager.getScreenWidth(activity)``` or ```HotmobManager.getScreenWidth(fragment.getActivity())``` if the banner width is equal to screen width. Otherwise, you should input a value in pixel.
 
 3.) Integrate callback method `didLoadBanner()`: This function will be called when the HotmobBanner is ready. Add the banner into the current view as a subview.
 ```java
